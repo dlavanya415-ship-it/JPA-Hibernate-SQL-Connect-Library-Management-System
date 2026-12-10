@@ -1,0 +1,6 @@
+{
+  "name": "Library Management System — Level 7 JPA Persistence",
+  "description": "Spring Data JPA and Hibernate SQL Connect persistence architecture, entity schema, JPQL queries, and interactive validation sandbox.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

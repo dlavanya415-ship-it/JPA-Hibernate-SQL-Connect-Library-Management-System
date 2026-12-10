@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:h2:mem:librarytestdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${TEST_DB_USERNAME:sa}
+    password: ${TEST_DB_PASSWORD:}
+    driver-class-name: ${TEST_DB_DRIVER_CLASS_NAME:org.h2.Driver}
+    hikari:
+      maximum-pool-size: ${TEST_DB_POOL_MAX_SIZE:5}
+      minimum-idle: ${TEST_DB_POOL_MIN_IDLE:1}
+
+  jpa:
+    open-in-view: false
+    show-sql: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 200
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+
+library:
+  persistence:
+    default-page-size: 20
+    max-page-size: 200
+    max-bulk-batch-size: 500
+    min-publication-year: 1450
+    max-publication-year: 2100
+    max-copies-per-title: 100000
+    default-category: General
+    loan:
+      default-loan-days: 14
+      max-loan-days: 90
+      max-active-loans-per-member: 5
+      daily-fine-amount: 0.50
+      max-fine-per-loan: 50.00
+      grace-period-days: 1
+      allow-borrow-with-overdue: false
+    cache:
+      enabled: true
+      ttl-seconds: 60
+      max-entries: 2000
+      record-stats: true
+
+logging:
+  level:
+    root: WARN
+    com.library.persistence: INFO
+    org.hibernate.SQL: WARN

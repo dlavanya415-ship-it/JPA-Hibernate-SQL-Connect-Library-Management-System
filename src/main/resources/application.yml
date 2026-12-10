@@ -1,0 +1,66 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ${SPRING_APP_NAME:library-persistence-connect}
+
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:librarydb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER_CLASS_NAME:org.h2.Driver}
+    hikari:
+      pool-name: ${DB_POOL_NAME:LibraryHikariPool}
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:15}
+      minimum-idle: ${DB_POOL_MIN_IDLE:3}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:5000}
+      idle-timeout: ${DB_IDLE_TIMEOUT_MS:300000}
+      max-lifetime: ${DB_MAX_LIFETIME_MS:1200000}
+      leak-detection-threshold: ${DB_LEAK_DETECTION_MS:0}
+
+  jpa:
+    open-in-view: ${JPA_OPEN_IN_VIEW:false}
+    show-sql: ${JPA_SHOW_SQL:false}
+    hibernate:
+      ddl-auto: ${HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        format_sql: ${HIBERNATE_FORMAT_SQL:false}
+        jdbc:
+          batch_size: ${HIBERNATE_JDBC_BATCH_SIZE:100}
+          fetch_size: ${HIBERNATE_JDBC_FETCH_SIZE:100}
+          time_zone: ${HIBERNATE_JDBC_TIME_ZONE:UTC}
+        order_inserts: ${HIBERNATE_ORDER_INSERTS:true}
+        order_updates: ${HIBERNATE_ORDER_UPDATES:true}
+        default_batch_fetch_size: ${HIBERNATE_DEFAULT_BATCH_FETCH_SIZE:50}
+
+library:
+  persistence:
+    default-page-size: ${LIBRARY_DEFAULT_PAGE_SIZE:20}
+    max-page-size: ${LIBRARY_MAX_PAGE_SIZE:200}
+    max-bulk-batch-size: ${LIBRARY_MAX_BULK_BATCH_SIZE:500}
+    min-publication-year: ${LIBRARY_MIN_PUBLICATION_YEAR:1450}
+    max-publication-year: ${LIBRARY_MAX_PUBLICATION_YEAR:2100}
+    max-copies-per-title: ${LIBRARY_MAX_COPIES_PER_TITLE:100000}
+    default-category: ${LIBRARY_DEFAULT_CATEGORY:General}
+    loan:
+      default-loan-days: ${LIBRARY_LOAN_DEFAULT_DAYS:14}
+      max-loan-days: ${LIBRARY_LOAN_MAX_DAYS:90}
+      max-active-loans-per-member: ${LIBRARY_LOAN_MAX_ACTIVE_PER_MEMBER:5}
+      daily-fine-amount: ${LIBRARY_LOAN_DAILY_FINE:0.50}
+      max-fine-per-loan: ${LIBRARY_LOAN_MAX_FINE_PER_LOAN:50.00}
+      grace-period-days: ${LIBRARY_LOAN_GRACE_DAYS:0}
+      allow-borrow-with-overdue: ${LIBRARY_LOAN_ALLOW_BORROW_WITH_OVERDUE:false}
+    cache:
+      enabled: ${LIBRARY_CACHE_ENABLED:true}
+      ttl-seconds: ${LIBRARY_CACHE_TTL_SECONDS:120}
+      max-entries: ${LIBRARY_CACHE_MAX_ENTRIES:5000}
+      record-stats: ${LIBRARY_CACHE_RECORD_STATS:true}
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.library.persistence: ${LOG_LEVEL_APP:INFO}
+    org.hibernate.SQL: ${LOG_LEVEL_HIBERNATE_SQL:WARN}
+    org.hibernate.orm.jdbc.bind: ${LOG_LEVEL_HIBERNATE_BIND:WARN}
